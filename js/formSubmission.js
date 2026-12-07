@@ -1,14 +1,14 @@
 // Form Submission Handler - Sends data to Google Apps Script
 // Replace YOUR_DEPLOYMENT_URL_HERE with your actual Google Apps Script deployment URL
 
-const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtoznMSGbmN3UcE4a1EolMuRtPsRGawNiAyEYq2SQJwSbc4kb0Iv01-UqNdMC2pYgRrQ/exec";
+const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfr1oZfQKBkXFhBHyTuBB_ZpjC5VxD9OMqQPoTZRBSQKvtHfCKvnfbL9jTiKe4F_dg/exec";
 
 // Enable smooth scrolling for anchor links
 document.documentElement.style.scrollBehavior = 'smooth';
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Find the form in the quote/contact section - using more specific selector
-  const form = document.querySelector('.bg-primary form');
+  // Find the form in the quote/contact section - try multiple selectors for different pages
+  const form = document.querySelector('.bg-orange form') || document.querySelector('form');
   const submitButton = form ? form.querySelector('.btn-dark') : null;
   
   if (form && submitButton) {
@@ -18,9 +18,16 @@ document.addEventListener('DOMContentLoaded', function() {
       // Get form field elements
       const nameInput = form.querySelector('input[aria-label="Your Name"]');
       const organizationInput = form.querySelector('input[aria-label="Your Organization"]');
-      const programSelect = form.querySelector('select[aria-label="Select A Program"]');
+      const programSelect = form.querySelector('select[aria-label="Select A Service"]') || form.querySelector('select[aria-label="Select A Program"]');
       const emailInput = form.querySelector('input[aria-label="Your Email ID"]');
       const phoneInput = form.querySelector('input[aria-label="Your Phone Number"]');
+      
+      // Validate that all fields exist
+      if (!nameInput || !emailInput) {
+        console.error('Required form fields missing');
+        alert('Form structure error. Please refresh the page.');
+        return;
+      }
       
       // Validate required fields
       if (!nameInput.value.trim()) {
@@ -46,10 +53,10 @@ document.addEventListener('DOMContentLoaded', function() {
       // Prepare form data
       const formData = {
         name: nameInput.value.trim(),
-        organization: organizationInput.value.trim(),
-        program: programSelect.value,
+        organization: organizationInput ? organizationInput.value.trim() : '',
+        program: programSelect && programSelect.selectedIndex > 0 ? programSelect.options[programSelect.selectedIndex].text.replace(/\s+/g, ' ').trim() : '',
         email: emailInput.value.trim(),
-        phone: phoneInput.value.trim()
+        phone: phoneInput ? phoneInput.value.trim() : ''
       };
       
       // Disable submit button and show loading state
@@ -58,6 +65,7 @@ document.addEventListener('DOMContentLoaded', function() {
       submitButton.textContent = 'Submitting...';
       
       try {
+        
         const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
@@ -67,8 +75,8 @@ document.addEventListener('DOMContentLoaded', function() {
           body: JSON.stringify(formData)
         });
         
-        // With no-cors mode, we can't read the response, so show success anyway
-        // The data is still sent to Google Sheets
+        console.log('Request sent. Showing success (no-cors mode cannot read response)');
+        
         submitButton.textContent = '✓ Submitted Successfully!';
         submitButton.classList.add('btn-success');
         submitButton.classList.remove('btn-dark');
@@ -91,12 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('Form submission error:', error);
         submitButton.textContent = originalButtonText;
         submitButton.disabled = false;
-        
-        if (error.message === 'Failed to fetch') {
-          alert('Error: Could not reach the submission server.\n\nPlease verify:\n1. The Google Apps Script URL is correct\n2. The web app is deployed and publicly accessible\n\nCheck browser console for details.');
-        } else {
-          alert('Error submitting form. Please try again.\n\nError: ' + error.message);
-        }
+        alert('Error submitting form. Please try again.\n\nError: ' + error.message + '\n\nCheck browser console for details.');
       }
     });
   } else {

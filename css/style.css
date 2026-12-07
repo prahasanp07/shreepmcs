@@ -741,11 +741,26 @@ h6,
     min-height: 200px;
 }
 
+
+.vendor-carousel {
+    min-height: 260px;
+    align-items: center;
+}
+
 /* Vendor/Partner carousel image sizing */
 .vendor-carousel img {
-    height: 120px;
+    height: 120px !important;
+    width: auto !important;
+    max-width: 280px !important;
     object-fit: contain;
-    padding: 10px;
+    padding: 16px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.vendor-carousel img[src*="presidency-logo.png"] {
+    height: 160px !important;
+    max-width: 190px !important;
 }
 
 .service-detail-btn {

@@ -1,0 +1,15 @@
+# Shree PM Consultancy Services
+
+> Bengaluru-based strategic consulting and incubation firm (tagline: Mentorship - Method - Momentum). Offers project/product/portfolio management (PPM), business and digital transformation, CRM strategy, PMO establishment, industry consulting (air cargo, e-governance, manufacturing and automotive), mentorship, and academic partnerships.
+
+## Pages
+- [Home](https://shreepmcs.co.in/): overview, vision, mission, philosophy, partners
+- [About](https://shreepmcs.co.in/about.html): who we are and how we work
+- [Services](https://shreepmcs.co.in/service.html): full list of consulting services and incubation initiatives
+- [AmpUp Shot Workshop](https://shreepmcs.co.in/ampupshot.html): career-readiness workshop series, run jointly with JustPlaced
+- [Contact](https://shreepmcs.co.in/contact.html): enquiry form, phone, email, address
+
+## Contact
+- Phone/WhatsApp: +91 9980 933564
+- Email: srivathsa.es@shreepmcs.com
+- Location: Vidyaranyapura, Bengaluru, Karnataka 560097, India
