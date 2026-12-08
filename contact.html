@@ -165,21 +165,13 @@
 
     <!-- Navbar Start -->
     <style>
-        @media (max-width: 767.98px) {
-            #header-carousel {
-                height: auto;
-                min-height: 300px;
-            }
-        }
-
-        @media (min-width: 768px) {
-            #header-carousel {
-                height: 100vh;
-                overflow: hidden;
+        @media (min-width: 992px) {
+            .about-nav-wrap {
+                min-height: 120px;
             }
         }
     </style>
-    <div class="container-fluid position-relative p-0">
+    <div class="container-fluid position-relative p-0 about-nav-wrap">
         <nav class="navbar navbar-expand-lg navbar-dark px-3 py-2 py-lg-0 d-flex justify-content-end bg-orange">
             <a href="index.html" class="navbar-brand p-2 d-flex">
                 <img src="img/half-logo.jpg" alt="Logo" width="80" height="80">
@@ -210,18 +202,43 @@
             </div>
         </nav>
 
-        <img class="w-100" src="img/carousel-2.jpg" alt="Image">
-        <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
-            <div class="p-3" style="max-width: 900px;">
-                <!-- <h5 class="text-dark text-uppercase mb-3 animated slideInDown">shree pm consultancy services
-                            </h5> -->
-                <h1 class="display-1 text-dark mb-md-4 animated zoomIn-about">Contact Us</h1>
-                <p class="about-small-text about-home"> Home
-                    <i class="fas fa-dot-circle"
-                        style="font-size:12px; display:inline-block; width:14px; height:14px; line-height:14px; text-align:center;"></i>
-                    Contact Us
-                </p>
-                </h1>
+    </div>
+
+    <!-- Hero Start -->
+    <div class="container-fluid wow my-3 fadeInUp" data-wow-delay="0.1s">
+        <div class="container py-4">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-visual">
+                        <span class="about-dots" aria-hidden="true"></span>
+                        <div class="about-img-wrap">
+                            <img class="img-fluid w-100 wow zoomIn" data-wow-delay="0.3s"
+                                src="img/shreepmcs/shreepmcs-full-logo.jpeg"
+                                alt="Shree PM Consultancy Services logo - Momentum, Method, Mentorship" width="1024"
+                                height="1024"
+                                style="object-fit: cover; object-position: center 55%; aspect-ratio: 4 / 3;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="section-title position-relative pb-3 mb-4">
+                        <h1 class="mb-0 display-5">Contact Us</h1>
+                    </div>
+                    <p class="about-text mb-4">Reach out to discuss consulting, mentorship or our programs. We will get
+                        back to you shortly.</p>
+                    <ul class="list-unstyled about-text mb-4">
+                        <li class="mb-2"><i class="fa fa-phone-alt text-primary me-3"></i><a href="tel:+919980933564"
+                                class="text-dark">+91 9980 933564</a> / <a href="tel:+918105345564"
+                                class="text-dark">+91 81053 45564</a></li>
+                        <li class="mb-2"><i class="fa fa-envelope text-primary me-3"></i><a
+                                href="mailto:srivathsa.es@shreepmcs.com"
+                                class="text-dark">srivathsa.es@shreepmcs.com</a></li>
+                        <li class="mb-2"><i class="fa fa-map-marker-alt text-primary me-3"></i>Vidyaranyapura,
+                            Bengaluru, India</li>
+                    </ul>
+                    <a href="#contact-form" class="btn btn-primary btn-about wow fadeIn" data-wow-delay="0.6s">Enquire
+                        Now</a>
+                </div>
             </div>
         </div>
     </div>
@@ -329,7 +346,7 @@
         </div>
     </div> -->
 
-    <div class="container-fluid py-3 wow fadeInUp" data-wow-delay="0.1s">
+    <div id="contact-form" class="container-fluid py-3 wow fadeInUp" data-wow-delay="0.1s">
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-7">
@@ -379,17 +396,18 @@
                                     <select class="form-select bg-light border-0" style="height: 55px;"
                                         aria-label="Select A Service">
                                         <option selected>Select A Program</option>
-                                        <option value="1">Career Enhancing Series - AmpUpShot</option>
-                                        <option value="2">Strategic Project, Product & Portfolio Management (PPM)
+                                        <option value="1">Mithra Verse</option>
+                                        <option value="2">Sankalpavani</option>
+                                        <option value="3">Strategic Project, Product & Portfolio Management (PPM)
                                         </option>
-                                        <option value="3">Business & Digital Transformation</option>
-                                        <option value="4">CRM Strategy & Implementation</option>
-                                        <option value="5">Air Cargo Operations</option>
-                                        <option value="6">E-Governance & Public Sector Digitalization</option>
-                                        <option value="7">Manufacturing & Automotive</option>
-                                        <option value="8">Incubation Initiative</option>
-                                        <option value="9">Academic Partnership & Incubation Initiative</option>
-                                        <option value="10">Strategic Engagement</option>
+                                        <option value="4">Business & Digital Transformation</option>
+                                        <option value="5">CRM Strategy & Implementation</option>
+                                        <option value="6">Air Cargo Operations</option>
+                                        <option value="7">E-Governance & Public Sector Digitalization</option>
+                                        <option value="8">Manufacturing & Automotive</option>
+                                        <option value="9">Incubation Initiative</option>
+                                        <option value="10">Academic Partnership & Incubation Initiative</option>
+                                        <option value="11">Strategic Engagement</option>
                                     </select>
                                 </div>
                                 <div class="col-12">
