@@ -115,3 +115,12 @@
     
 })(jQuery);
 
+// Leadership cards: "Collapse profile" closes the details and returns to the card
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lead-collapse') : null;
+    if (!btn) return;
+    var details = btn.closest('details');
+    var card = btn.closest('.lead-card');
+    if (details) details.open = false;
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
