@@ -8,7 +8,7 @@ document.documentElement.style.scrollBehavior = 'smooth';
 
 document.addEventListener('DOMContentLoaded', function() {
   // Find the form in the quote/contact section - try multiple selectors for different pages
-  const form = document.querySelector('.bg-orange form') || document.querySelector('form');
+  const form = document.querySelector('.bg-orange form:not([data-launch-form])') || document.querySelector('form:not([data-launch-form])');
   const submitButton = form ? form.querySelector('.btn-dark') : null;
   
   if (form && submitButton) {
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
         alert('Error submitting form. Please try again.\n\nError: ' + error.message + '\n\nCheck browser console for details.');
       }
     });
-  } else {
+  } else if (!document.querySelector('[data-launch-form]')) {
     console.warn('Form elements not found. Please check the form structure.');
   }
 });
