@@ -6,9 +6,7 @@
 - [Home](https://shreepmcs.co.in/): overview, vision, mission, philosophy, partners
 - [About](https://shreepmcs.co.in/about.html): who we are and how we work
 - [Services](https://shreepmcs.co.in/service.html): full list of consulting services and incubation initiatives
-- [AmpUp Shot Workshop](https://shreepmcs.co.in/ampupshot.html): career-readiness workshop series, run jointly with JustPlaced
 - [MithraVerse](https://shreepmcs.co.in/mithraverse.html): product that helps individuals and institutions discover strengths and gaps through meaningful conversations and objective insights
-- [Sankalpavani](https://shreepmcs.co.in/sankalpavani.html): launching soon - digital operating system for Temples, Trusts, and Devasthanams
 - [Contact](https://shreepmcs.co.in/contact.html): enquiry form, phone, email, address
 
 ## Contact
